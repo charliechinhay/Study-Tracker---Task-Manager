@@ -6,7 +6,10 @@ vi.mock("../config/passport.js", () => ({
   default: {
     initialize: () => (req, res, next) => next(),
     session: () => (req, res, next) => next(),
-    authenticate: () => (req, res, next) => next(),
+    authenticate: () => (req, res, next) => {
+      req.user = { _id: "google-user-id" };
+      next();
+    },
     use: vi.fn(),
     serializeUser: vi.fn(),
     deserializeUser: vi.fn(),
@@ -30,6 +33,14 @@ vi.mock("../models/User.js", () => ({
   },
 }));
 
+vi.mock("../models/AuthCode.js", () => ({
+  default: {
+    create: vi.fn(),
+    findOneAndDelete: vi.fn(),
+  },
+}));
+
+
 vi.mock("../models/Task.js", () => ({
   default: {
     find: vi.fn(),
@@ -43,6 +54,9 @@ vi.mock("../models/Task.js", () => ({
 
 import app from "../app.js";
 import User from "../models/User.js";
+import AuthCode from "../models/AuthCode.js";
+import jwt from "jsonwebtoken";
+import { hashCode } from "../utils/authCode.js";
 
 describe("POST /api/auth/register", () => {
   beforeEach(() => vi.clearAllMocks());
@@ -275,5 +289,75 @@ describe("Demo account", () => {
     expect(res.status).toBe(400);
     expect(res.body.code).toBe("INVALID_CREDENTIALS");
     expect(User.findOne).not.toHaveBeenCalled();
+  });
+});
+
+
+describe("Google login with one-time code", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  const CODE = "a".repeat(64);
+
+  it("redirects with a one-time code, never with the token", async () => {
+    AuthCode.create.mockResolvedValueOnce({});
+
+    const res = await request(app).get("/api/auth/google/callback");
+
+    expect(res.status).toBe(302);
+    const url = new URL(res.headers.location);
+    expect(url.origin).toBe("http://localhost:5173");
+    expect(url.searchParams.get("token")).toBeNull();
+    const code = url.searchParams.get("code");
+    expect(code).toMatch(/^[0-9a-f]{64}$/);
+
+
+    const saved = AuthCode.create.mock.calls[0][0];
+    expect(saved.codeHash).toBe(hashCode(code));
+    expect(saved.codeHash).not.toBe(code);
+    expect(saved.user).toBe("google-user-id");
+    const ttl = saved.expiresAt.getTime() - Date.now();
+    expect(ttl).toBeGreaterThan(55 * 1000);
+    expect(ttl).toBeLessThanOrEqual(60 * 1000);
+  });
+
+  it("redirects with an error if the code cannot be saved", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => { });
+    AuthCode.create.mockRejectedValueOnce(new Error("db down"));
+
+    const res = await request(app).get("/api/auth/google/callback");
+
+    expect(res.status).toBe(302);
+    expect(res.headers.location).toBe("http://localhost:5173/?error=google_failed");
+    spy.mockRestore();
+  });
+
+  it("exchanges a valid code for a token", async () => {
+    AuthCode.findOneAndDelete.mockResolvedValueOnce({ user: "google-user-id" });
+
+    const res = await request(app).post("/api/auth/google/exchange").send({ code: CODE });
+
+    expect(res.status).toBe(200);
+    expect(jwt.verify(res.body.token, process.env.JWT_SECRET).id).toBe("google-user-id");
+    expect(AuthCode.findOneAndDelete).toHaveBeenCalledWith({
+      codeHash: hashCode(CODE),
+      expiresAt: { $gt: expect.any(Date) },
+    });
+  });
+
+  it("rejects a code that is unknown, expired or already used", async () => {
+    AuthCode.findOneAndDelete.mockResolvedValueOnce(null);
+
+    const res = await request(app).post("/api/auth/google/exchange").send({ code: CODE });
+
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ message: "Invalid or expired code", code: "INVALID_CODE" });
+  });
+
+  it("rejects a malformed code without touching the database", async () => {
+    const res = await request(app).post("/api/auth/google/exchange").send({ code: "abc" });
+
+    expect(res.status).toBe(400);
+    expect(res.body.code).toBe("VALIDATION_ERROR");
+    expect(AuthCode.findOneAndDelete).not.toHaveBeenCalled();
   });
 });
