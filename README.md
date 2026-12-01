@@ -229,32 +229,34 @@ Navigate to `http://localhost:5173`
 
 ## 🗂️ Project Structure
 
+```text
 Study-Tracker---Task-Manager/
-├── client/ # Frontend React app
-│ ├── src/
-│ │ ├── components/ # Reusable components
-│ │ ├── contexts/ # React contexts (Theme)
-│ │ ├── hooks/ # Custom hooks
-│ │ ├── Pages/ # Page components
-│ │ ├── services/ # API service
-│ │ ├── App.jsx # Main app component
-│ │ └── main.jsx # Entry point
-│ ├── .env # Frontend env variables
-│ └── package.json
 │
-├── server/ # Backend Node.js app
-│ ├── config/ # Configuration files
-│ ├── middleware/ # Express middleware
-│ ├── models/ # Mongoose models
-│ ├── routes/ # API routes
-│ ├── .env # Backend env variables
-│ ├── db.js # Database connection
-│ ├── server.js # Entry point
-│ └── package.json
+├── client/                     # Frontend React app
+│   ├── src/
+│   │   ├── components/         # Reusable components
+│   │   ├── contexts/           # React contexts (Theme)
+│   │   ├── hooks/              # Custom hooks
+│   │   ├── Pages/              # Page components
+│   │   ├── services/           # API service
+│   │   ├── App.jsx             # Main app component
+│   │   └── main.jsx            # Entry point
+│   │
+│   ├── .env                    # Frontend env variables
+│   └── package.json
 │
-└── README.md # You are here!
-
----
+├── server/                     # Backend Node.js app
+│   ├── config/                 # Configuration files
+│   ├── middleware/             # Express middleware
+│   ├── models/                 # Mongoose models
+│   ├── routes/                 # API routes
+│   ├── .env                    # Backend env variables
+│   ├── db.js                   # Database connection
+│   ├── server.js               # Entry point
+│   └── package.json
+│
+└── README.md                   # You are here!
+```
 
 ## 🔑 API Endpoints
 
