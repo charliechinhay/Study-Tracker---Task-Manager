@@ -22,3 +22,9 @@ export const loginSchema = z.object({
   email: emailField,
   password: z.string({ error: "Password is required" }).min(1, "Password is required"),
 });
+
+export const exchangeCodeSchema = z.object({
+  code: z
+    .string({ error: "Code is required" })
+    .regex(/^[0-9a-f]{64}$/, "Invalid code"),
+});
