@@ -1,8 +1,9 @@
 import "./login.css";
 import { toast } from "react-hot-toast";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { apiRequest, BASE_URL } from "../../services/api";
-import { useNavigate, Link, useSearchParams } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+import { useGoogleLoginRedirect } from "../../hooks/useGoogleLoginRedirect";
 import { motion } from "framer-motion";
 
 function Login() {
@@ -12,18 +13,7 @@ function Login() {
   const [demoLoading, setDemoLoading] = useState(false);
 
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-
-  useEffect(() => {
-    const token = searchParams.get("token");
-    if (token) {
-      localStorage.setItem("token", token);
-      navigate("/dashboard");
-    }
-    if (searchParams.get("error") === "google_failed") {
-      toast.error("Google login failed. Please try again.");
-    }
-  }, [navigate, searchParams]);
+  useGoogleLoginRedirect();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -81,12 +71,17 @@ function Login() {
           disabled={demoLoading}
         >
           {demoLoading ? (
-            <><span className="spinner-border spinner-border-sm me-2" />Loading…</>
+            <>
+              <span className="spinner-border spinner-border-sm me-2" />
+              Loading…
+            </>
           ) : (
             "🚀 Try demo account"
           )}
         </button>
-        <p className="auth-hint text-center text-muted mb-3">No signup required</p>
+        <p className="auth-hint text-center text-muted mb-3">
+          No signup required
+        </p>
 
         <form onSubmit={handleSubmit}>
           <div className="mb-3">
@@ -117,7 +112,10 @@ function Login() {
             disabled={loading}
           >
             {loading ? (
-              <><span className="spinner-border spinner-border-sm me-2" />Signing in…</>
+              <>
+                <span className="spinner-border spinner-border-sm me-2" />
+                Signing in…
+              </>
             ) : (
               "Sign in"
             )}
@@ -130,13 +128,21 @@ function Login() {
           className="btn btn-outline-secondary btn-lg w-100 d-flex align-items-center justify-content-center gap-2"
           onClick={handleGoogleLogin}
         >
-          <img src="https://www.google.com/favicon.ico" alt="Google" width="16" height="16" />
+          <img
+            src="https://www.google.com/favicon.ico"
+            alt="Google"
+            width="16"
+            height="16"
+          />
           Google
         </button>
 
         <p className="text-center mt-4 mb-0 small text-muted">
           Don&apos;t have an account?{" "}
-          <Link to="/register" className="fw-semibold text-primary text-decoration-none">
+          <Link
+            to="/register"
+            className="fw-semibold text-primary text-decoration-none"
+          >
             Create one
           </Link>
         </p>
