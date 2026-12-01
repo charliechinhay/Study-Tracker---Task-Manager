@@ -1,18 +1,9 @@
 import "./welcome.css";
-import { useEffect } from "react";
-import { useNavigate, useSearchParams, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { useGoogleLoginRedirect } from "../../hooks/useGoogleLoginRedirect";
 
 function Welcome() {
-  const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-
-  useEffect(() => {
-    const token = searchParams.get("token");
-    if (token) {
-      localStorage.setItem("token", token);
-      navigate("/dashboard");
-    }
-  }, [navigate, searchParams]);
+  useGoogleLoginRedirect();
 
   return (
     <div className="welcome-hero min-vh-100 d-flex align-items-center justify-content-center">
@@ -25,11 +16,14 @@ function Welcome() {
             </div>
 
             <h1 className="welcome-title">
-              Track tasks,<br />reach goals.
+              Track tasks,
+              <br />
+              reach goals.
             </h1>
 
             <p className="welcome-subtitle">
-              Stay organized, focus on what matters, and build better study habits — one task at a time.
+              Stay organized, focus on what matters, and build better study
+              habits — one task at a time.
             </p>
 
             <div className="d-flex gap-3 justify-content-center flex-column flex-sm-row">

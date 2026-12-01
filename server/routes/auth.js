@@ -9,7 +9,8 @@ import { sendWelcomeEmail } from "../config/resend.js";
 import AppError from "../utils/AppError.js";
 import { loginLimiter, signupLimiter } from "../middleware/rateLimit.js";
 import validate from "../middleware/validate.js";
-import { registerSchema, loginSchema } from "../validation/authSchemas.js";
+import { registerSchema, loginSchema, exchangeCodeSchema } from "../validation/authSchemas.js";
+import { createAuthCode, consumeAuthCode } from "../utils/authCode.js";
 
 const router = express.Router();
 
@@ -75,13 +76,29 @@ router.get(
     session: false,
     failureRedirect: `${process.env.CLIENT_URL}/?error=google_failed`,
   }),
-  (req, res) => {
-    const token = jwt.sign({ id: req.user._id }, process.env.JWT_SECRET, {
-      expiresIn: "7d",
-    });
-    res.redirect(`${process.env.CLIENT_URL}/?token=${token}`);
+  async (req, res) => {
+    try {
+      const code = await createAuthCode(req.user._id);
+      res.redirect(`${process.env.CLIENT_URL}/?code=${code}`);
+    } catch (err) {
+      console.error("Failed to create Google auth code:", err);
+      res.redirect(`${process.env.CLIENT_URL}/?error=google_failed`);
+    }
   },
 );
+
+// POST /api/auth/google/exchange 
+router.post("/google/exchange", validate(exchangeCodeSchema), async (req, res) => {
+  const userId = await consumeAuthCode(req.body.code);
+  if (!userId) {
+    throw new AppError(400, "Invalid or expired code", "INVALID_CODE");
+  }
+
+  const token = jwt.sign({ id: userId }, process.env.JWT_SECRET, {
+    expiresIn: "7d",
+  });
+  res.json({ token });
+});
 
 // GET /api/auth/me - get current user info
 router.get("/me", auth, async (req, res) => {
