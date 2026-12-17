@@ -2,7 +2,7 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import TaskCard from "../taskCard/TaskCard";
 
-function SortableTaskCard({ task, onDelete, onToggle, onEdit }) {
+function SortableTaskCard({ task, order, onDelete, onToggle, onEdit }) {
   const {
     attributes,
     listeners,
@@ -16,6 +16,7 @@ function SortableTaskCard({ task, onDelete, onToggle, onEdit }) {
     transform: CSS.Transform.toString(transform),
     transition,
     opacity: isDragging ? 0.5 : 1,
+    order,
   };
 
   return (

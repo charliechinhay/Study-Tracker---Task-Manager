@@ -9,7 +9,6 @@ function TaskForm({ onAdd }) {
   const [dueDate, setDueDate] = useState("");
   const [image, setImage] = useState(null);
   const [preview, setPreview] = useState(null);
-  const [expanded, setExpanded] = useState(false);
   const [description, setDescription] = useState("");
   const fileRef = useRef(null);
 
@@ -39,7 +38,6 @@ function TaskForm({ onAdd }) {
     setDueDate("");
     setImage(null);
     setPreview(null);
-    setExpanded(false);
   };
 
   return (
@@ -53,7 +51,6 @@ function TaskForm({ onAdd }) {
               placeholder="Add a new task…"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              onFocus={() => setExpanded(true)}
             />
             <button type="submit" className="btn btn-primary task-form-add-btn">
               <i className="bi bi-plus-lg" />
@@ -61,70 +58,66 @@ function TaskForm({ onAdd }) {
             </button>
           </div>
 
-          {expanded && (
-            <textarea
-              className="form-control task-form-desc"
-              placeholder="Description (optional)…"
-              rows="2"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-            />
-          )}
+          <textarea
+            className="form-control task-form-desc"
+            placeholder="Description (optional)…"
+            rows="2"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
         </div>
 
-        {expanded && (
-          <div className="task-form-expanded">
-            <div className="task-form-row">
-              <select
-                className="form-select task-form-select"
-                value={priority}
-                onChange={(e) => setPriority(e.target.value)}
-              >
-                {PRIORITIES.map(({ value, label }) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-              <select
-                className="form-select task-form-select"
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-              >
-                {CATEGORIES.map(({ value, label }) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-              <input
-                type="date"
-                className="form-control task-form-date"
-                value={dueDate}
-                onChange={(e) => setDueDate(e.target.value)}
-              />
-            </div>
-
-            <input
-              ref={fileRef}
-              type="file"
-              className="d-none"
-              onChange={handleImageChange}
-              accept="image/*"
-            />
-            <label
-              className="task-form-file-label"
-              onClick={() => fileRef.current?.click()}
+        <div className="task-form-expanded">
+          <div className="task-form-row">
+            <select
+              className="form-select task-form-select"
+              value={priority}
+              onChange={(e) => setPriority(e.target.value)}
             >
-              <i className="bi bi-image" />
-              {image ? image.name : "Attach image (optional)"}
-            </label>
-
-            {preview && (
-              <img src={preview} alt="Preview" className="task-form-preview" />
-            )}
+              {PRIORITIES.map(({ value, label }) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+            <select
+              className="form-select task-form-select"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+            >
+              {CATEGORIES.map(({ value, label }) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+            <input
+              type="date"
+              className="form-control task-form-date"
+              value={dueDate}
+              onChange={(e) => setDueDate(e.target.value)}
+            />
           </div>
-        )}
+
+          <input
+            ref={fileRef}
+            type="file"
+            className="d-none"
+            onChange={handleImageChange}
+            accept="image/*"
+          />
+          <label
+            className="task-form-file-label"
+            onClick={() => fileRef.current?.click()}
+          >
+            <i className="bi bi-image" />
+            {image ? image.name : "Attach image (optional)"}
+          </label>
+
+          {preview && (
+            <img src={preview} alt="Preview" className="task-form-preview" />
+          )}
+        </div>
       </form>
     </div>
   );

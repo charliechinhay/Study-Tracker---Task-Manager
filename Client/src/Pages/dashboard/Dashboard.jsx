@@ -22,8 +22,15 @@ import {
   arrayMove,
   SortableContext,
   sortableKeyboardCoordinates,
-  verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
+
+const noShiftStrategy = () => null;
+
+function splitIntoColumns(tasks) {
+  const columns = [[], []];
+  tasks.forEach((task, index) => columns[index % 2].push({ task, index }));
+  return columns;
+}
 
 function Dashboard() {
   const [tasks, setTasks] = useState([]);
@@ -234,11 +241,14 @@ function Dashboard() {
 
           {/* Task list */}
           {loading ? (
-            <>
-              <TaskCardSkeleton />
-              <TaskCardSkeleton />
-              <TaskCardSkeleton />
-            </>
+            <div className="dashboard-task-grid">
+              {[0, 1].map((column) => (
+                <div key={column} className="dashboard-task-column">
+                  <TaskCardSkeleton />
+                  <TaskCardSkeleton />
+                </div>
+              ))}
+            </div>
           ) : filteredTasks.length === 0 ? (
             <div className="dashboard-empty">
               <div className="dashboard-empty-icon">
@@ -283,19 +293,26 @@ function Dashboard() {
             >
               <SortableContext
                 items={filteredTasks.map((t) => t._id)}
-                strategy={verticalListSortingStrategy}
+                strategy={noShiftStrategy}
               >
-                <AnimatePresence>
-                  {filteredTasks.map((task) => (
-                    <SortableTaskCard
-                      key={task._id}
-                      task={task}
-                      onDelete={handleDelete}
-                      onToggle={handleToggle}
-                      onEdit={setEditingTask}
-                    />
+                <div className="dashboard-task-grid">
+                  {splitIntoColumns(filteredTasks).map((column, c) => (
+                    <div key={c} className="dashboard-task-column">
+                      <AnimatePresence>
+                        {column.map(({ task, index }) => (
+                          <SortableTaskCard
+                            key={task._id}
+                            task={task}
+                            order={index}
+                            onDelete={handleDelete}
+                            onToggle={handleToggle}
+                            onEdit={setEditingTask}
+                          />
+                        ))}
+                      </AnimatePresence>
+                    </div>
                   ))}
-                </AnimatePresence>
+                </div>
               </SortableContext>
             </DndContext>
           )}
