@@ -6,58 +6,123 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-:root {
-  --primary: #6366f1;
-  --primary-hover: #4f46e5;
-  --primary-rgb: 99, 102, 241;
+/*
+ * Minimal theme (Notion-like): black on white in light mode, white on black
+ * in dark mode. The "primary" colour is the text colour itself, no accent.
+ * ":root[data-bs-theme=...]" is more specific than Bootstrap's own theme
+ * selectors, so these values always win.
+ */
+:root,
+:root[data-bs-theme="light"] {
+  --primary: #191919;
+  --primary-hover: #000000;
+  --primary-contrast: #ffffff;
+  --primary-rgb: 25, 25, 25;
 
-  --bs-primary: #6366f1;
-  --bs-primary-rgb: 99, 102, 241;
-  --bs-link-color: #6366f1;
-  --bs-link-color-rgb: 99, 102, 241;
-  --bs-link-hover-color: #4f46e5;
+  --bs-body-bg: #ffffff;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color: #37352f;
+  --bs-body-color-rgb: 55, 53, 47;
+  --bs-emphasis-color: #191919;
+  --bs-secondary-color: rgba(55, 53, 47, 0.65);
+  --bs-secondary-bg: #f1f1ef;
+  --bs-tertiary-bg: #f7f7f5;
+  --bs-border-color: #e9e9e7;
+  --bs-heading-color: #191919;
 
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.25rem;
+  --bs-primary: #191919;
+  --bs-primary-rgb: 25, 25, 25;
+  --bs-link-color: #37352f;
+  --bs-link-color-rgb: 55, 53, 47;
+  --bs-link-hover-color: #191919;
+  --bs-link-hover-color-rgb: 25, 25, 25;
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.04);
-  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.06), 0 4px 6px rgba(0, 0, 0, 0.04);
+  /* Priority colours: green (low), yellow (medium), red (high) */
+  --priority-low: #448361;
+  --priority-low-bg: #edf3ec;
+  --priority-medium: #cb912f;
+  --priority-medium-bg: #fbf3db;
+  --priority-high: #d44c47;
+  --priority-high-bg: #fdebec;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.75rem;
+
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.08);
 
   --transition-fast: 150ms ease;
   --transition-base: 200ms ease;
   --transition-slow: 300ms ease;
 }
 
-/* Buttons */
-.btn-primary {
-  --bs-btn-color: #fff;
-  --bs-btn-bg: #6366f1;
-  --bs-btn-border-color: #6366f1;
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #4f46e5;
-  --bs-btn-hover-border-color: #4338ca;
-  --bs-btn-focus-shadow-rgb: 99, 102, 241;
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: #4338ca;
-  --bs-btn-active-border-color: #3730a3;
-  --bs-btn-disabled-bg: #6366f1;
-  --bs-btn-disabled-border-color: #6366f1;
+:root[data-bs-theme="dark"] {
+  --primary: #ffffff;
+  --primary-hover: #e6e6e5;
+  --primary-contrast: #191919;
+  --primary-rgb: 255, 255, 255;
+
+  --bs-body-bg: #191919;
+  --bs-body-bg-rgb: 25, 25, 25;
+  --bs-body-color: #e6e6e5;
+  --bs-body-color-rgb: 230, 230, 229;
+  --bs-emphasis-color: #ffffff;
+  --bs-secondary-color: rgba(230, 230, 229, 0.6);
+  --bs-secondary-bg: #2a2a2a;
+  --bs-tertiary-bg: #202020;
+  --bs-border-color: #2f2f2f;
+  --bs-heading-color: #ffffff;
+
+  --bs-primary: #ffffff;
+  --bs-primary-rgb: 255, 255, 255;
+  --bs-link-color: #e6e6e5;
+  --bs-link-color-rgb: 230, 230, 229;
+  --bs-link-hover-color: #ffffff;
+  --bs-link-hover-color-rgb: 255, 255, 255;
+
+  --priority-low: #6fb489;
+  --priority-low-bg: #1f2e24;
+  --priority-medium: #e0b252;
+  --priority-medium-bg: #352c16;
+  --priority-high: #e57b74;
+  --priority-high-bg: #3a2220;
+
+  --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
-.btn-outline-primary {
-  --bs-btn-color: #6366f1;
-  --bs-btn-border-color: #6366f1;
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #6366f1;
-  --bs-btn-hover-border-color: #6366f1;
-  --bs-btn-focus-shadow-rgb: 99, 102, 241;
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: #6366f1;
-  --bs-btn-active-border-color: #6366f1;
+/* Buttons: solid black (light) or solid white (dark) */
+.btn-primary {
+  --bs-btn-color: var(--primary-contrast);
+  --bs-btn-bg: var(--primary);
+  --bs-btn-border-color: var(--primary);
+  --bs-btn-hover-color: var(--primary-contrast);
+  --bs-btn-hover-bg: var(--primary-hover);
+  --bs-btn-hover-border-color: var(--primary-hover);
+  --bs-btn-focus-shadow-rgb: var(--primary-rgb);
+  --bs-btn-active-color: var(--primary-contrast);
+  --bs-btn-active-bg: var(--primary-hover);
+  --bs-btn-active-border-color: var(--primary-hover);
+  --bs-btn-disabled-color: var(--primary-contrast);
+  --bs-btn-disabled-bg: var(--primary);
+  --bs-btn-disabled-border-color: var(--primary);
+}
+
+.btn-outline-primary,
+.btn-outline-secondary {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-border-color: var(--bs-border-color);
+  --bs-btn-hover-color: var(--bs-emphasis-color);
+  --bs-btn-hover-bg: var(--bs-tertiary-bg);
+  --bs-btn-hover-border-color: var(--bs-border-color);
+  --bs-btn-focus-shadow-rgb: var(--primary-rgb);
+  --bs-btn-active-color: var(--bs-emphasis-color);
+  --bs-btn-active-bg: var(--bs-secondary-bg);
+  --bs-btn-active-border-color: var(--bs-border-color);
 }
 
 .btn {
@@ -65,32 +130,33 @@ body {
     background-color var(--transition-fast),
     border-color var(--transition-fast),
     color var(--transition-fast),
-    box-shadow var(--transition-fast),
-    transform var(--transition-fast);
+    box-shadow var(--transition-fast);
   font-weight: 500;
-}
-
-.btn:active {
-  transform: scale(0.97);
 }
 
 /* Cards */
 .card {
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
   border-color: var(--bs-border-color);
 }
 
 /* Form controls */
-.form-control:focus,
-.form-select:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.15);
+.form-control,
+.form-select {
+  background-color: transparent;
 }
 
-/* Auth pages */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--bs-secondary-color);
+  box-shadow: none;
+  background-color: transparent;
+}
+
+/* Auth pages: plain page, white or black depending on the theme */
 .auth-wrapper {
   min-height: 100vh;
-  background: linear-gradient(135deg, #6366f1 0%, #4338ca 50%, #7c3aed 100%);
+  background: var(--bs-body-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -99,7 +165,7 @@ body {
 
 .auth-card {
   width: 100%;
-  max-width: 420px;
+  max-width: 380px;
 }
 
 /* Progress */
@@ -107,7 +173,7 @@ body {
   height: 4px;
   border-radius: 99px;
   overflow: hidden;
-  background-color: rgba(var(--primary-rgb), 0.12);
+  background-color: var(--bs-secondary-bg);
 }
 
 .progress-thin .progress-bar {

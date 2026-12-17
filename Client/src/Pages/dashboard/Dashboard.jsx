@@ -251,9 +251,9 @@ function Dashboard() {
             </div>
           ) : filteredTasks.length === 0 ? (
             <div className="dashboard-empty">
-              <div className="dashboard-empty-icon">
-                {search ? "🔍" : filter === "completed" ? "🎉" : "📋"}
-              </div>
+              <i
+                className={`dashboard-empty-icon bi bi-${search ? "search" : filter === "completed" ? "check2-all" : "inbox"}`}
+              />
               <p className="text-muted small mb-0">
                 {search
                   ? `No tasks found for "${search}"`

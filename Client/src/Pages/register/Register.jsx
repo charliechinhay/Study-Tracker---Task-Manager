@@ -38,8 +38,8 @@ function Register() {
   if (success) {
     return (
       <div className="auth-wrapper">
-        <div className="auth-card bg-body rounded-4 shadow-lg p-4 p-md-5 text-center">
-          <div className="icon-success-create mb-3">✅</div>
+        <div className="auth-card p-4 p-md-5 text-center">
+          <i className="bi bi-check2-circle icon-success-create d-block mb-3" />
           <h2 className="auth-heading fw-bold mb-2">Account created!</h2>
           <p className="text-muted small mb-4">
             Your account is ready. Sign in to get started.
@@ -63,9 +63,8 @@ function Register() {
       transition={{ duration: 0.3 }}
       className="auth-wrapper"
     >
-      <div className="auth-card bg-body rounded-4 shadow-lg p-4 p-md-5">
+      <div className="auth-card p-4 p-md-5">
         <div className="text-center mb-4">
-          <div className="icon-book-25 mb-2">📚</div>
           <h2 className="auth-heading fw-bold mb-1">Create account</h2>
           <p className="text-muted small mb-0">Start tracking your study goals</p>
         </div>
@@ -118,7 +117,7 @@ function Register() {
 
         <p className="text-center mt-4 mb-0 small text-muted">
           Already have an account?{" "}
-          <Link to="/login" className="fw-semibold text-primary text-decoration-none">
+          <Link to="/login" className="fw-semibold text-body text-decoration-underline">
             Sign in
           </Link>
         </p>

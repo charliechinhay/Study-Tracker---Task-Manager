@@ -19,7 +19,7 @@ class ErrorBoundary extends React.Component {
       return (
         <div className="min-vh-100 d-flex align-items-center justify-content-center">
           <div className="text-center">
-            <h1 className="display-1">⚠️</h1>
+            <i className="bi bi-exclamation-circle d-block fs-1 text-muted mb-3" />
             <h2 className="mb-3">Something went wrong</h2>
             <p className="text-muted mb-4">
               We're sorry for the inconvenience. Please refresh the page.

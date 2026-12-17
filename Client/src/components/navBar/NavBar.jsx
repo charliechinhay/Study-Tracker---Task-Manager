@@ -18,7 +18,6 @@ function NavBar() {
           className="navbar-brand navbar-brand-custom d-flex align-items-center gap-2 fw-semibold"
           to="/dashboard"
         >
-          <span className="navbar-brand-icon">📚</span>
           <span className="d-none d-sm-inline">Study Tracker</span>
           <span className="d-inline d-sm-none">Tasks</span>
         </Link>
@@ -29,9 +28,9 @@ function NavBar() {
             onClick={toggleTheme}
             title={theme === "light" ? "Dark mode" : "Light mode"}
           >
-            <span className="navbar-theme-icon">
-              {theme === "light" ? "🌙" : "☀️"}
-            </span>
+            <i
+              className={`navbar-theme-icon bi bi-${theme === "light" ? "moon" : "sun"}`}
+            />
             <span className="navbar-theme-label d-none d-sm-inline">
               {theme === "light" ? "Dark" : "Light"}
             </span>

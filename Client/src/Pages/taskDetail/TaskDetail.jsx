@@ -24,7 +24,7 @@ function TaskDetails() {
   if (error || !task) {
     return (
       <div className="text-center py-5">
-        <div className="icon-error-face mb-3">😕</div>
+        <i className="bi bi-question-circle icon-error-face d-block mb-3" />
         <p className="text-muted small mb-3">{error}</p>
         <button
           className="btn btn-primary px-4 detail-error-btn"
