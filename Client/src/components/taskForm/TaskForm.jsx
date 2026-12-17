@@ -70,12 +70,12 @@ function TaskForm({ onAdd }) {
         <div className="task-form-expanded">
           <div className="task-form-row">
             <select
-              className="form-select task-form-select"
+              className={`form-select task-form-select priority-text-${priority}`}
               value={priority}
               onChange={(e) => setPriority(e.target.value)}
             >
               {PRIORITIES.map(({ value, label }) => (
-                <option key={value} value={value}>
+                <option key={value} value={value} className={`priority-text-${value}`}>
                   {label}
                 </option>
               ))}

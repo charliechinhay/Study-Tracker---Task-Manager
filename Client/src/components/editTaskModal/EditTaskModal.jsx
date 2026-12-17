@@ -75,12 +75,12 @@ function EditTaskModal({ task, onSave, onClose }) {
                 <div className="col-6">
                   <label className="modal-form-label">Priority</label>
                   <select
-                    className="form-select"
+                    className={`form-select priority-text-${priority}`}
                     value={priority}
                     onChange={(e) => setPriority(e.target.value)}
                   >
                     {PRIORITIES.map(({ value, label }) => (
-                      <option key={value} value={value}>
+                      <option key={value} value={value} className={`priority-text-${value}`}>
                         {label}
                       </option>
                     ))}

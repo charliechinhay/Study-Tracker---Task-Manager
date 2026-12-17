@@ -45,6 +45,11 @@ body {
   --priority-high: #d44c47;
   --priority-high-bg: #fdebec;
 
+  /* Priority text colours in selectors */
+  --priority-low-text: #27804a;
+  --priority-medium-text: #a66c00;
+  --priority-high-text: #c73530;
+
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.625rem;
@@ -59,6 +64,10 @@ body {
   --transition-base: 200ms ease;
   --transition-slow: 300ms ease;
 }
+
+.priority-text-low { color: var(--priority-low-text); }
+.priority-text-medium { color: var(--priority-medium-text); }
+.priority-text-high { color: var(--priority-high-text); }
 
 :root[data-bs-theme="dark"] {
   --primary: #ffffff;
