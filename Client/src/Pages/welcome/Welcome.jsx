@@ -10,11 +10,6 @@ function Welcome() {
       <div className="container py-5 px-3">
         <div className="row justify-content-center text-center">
           <div className="col-12 col-sm-10 col-md-7 col-lg-5">
-            <div className="welcome-badge">
-              <span>📚</span>
-              <span>Study Tracker</span>
-            </div>
-
             <h1 className="welcome-title">
               Track tasks,
               <br />
@@ -37,13 +32,13 @@ function Welcome() {
 
             <div className="welcome-features">
               <span className="welcome-feature">
-                <span>✓</span> Task management
+                Task management
               </span>
               <span className="welcome-feature">
-                <span>✓</span> Progress tracking
+                Progress tracking
               </span>
               <span className="welcome-feature">
-                <span>✓</span> Free to use
+                Free to use
               </span>
             </div>
           </div>

@@ -76,44 +76,21 @@
   border-radius: 99px;
 }
 
-.detail-badge-done {
-  background: rgba(16, 185, 129, 0.1);
-  color: #059669;
+.detail-badge-done,
+.detail-badge-active,
+.detail-badge-overdue,
+.detail-badge-category {
+  background: rgba(var(--bs-body-color-rgb), 0.06);
+  color: var(--bs-secondary-color);
 }
 
-.detail-badge-active {
-  background: rgba(99, 102, 241, 0.1);
-  color: #4f46e5;
+.detail-badge-done {
+  color: var(--priority-low);
 }
 
 .detail-badge-overdue {
-  background: rgba(239, 68, 68, 0.1);
-  color: #dc2626;
-}
-
-.detail-badge-category {
-  background: rgba(99, 102, 241, 0.1);
-  color: #4f46e5;
-}
-
-[data-bs-theme="dark"] .detail-badge-done {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-}
-
-[data-bs-theme="dark"] .detail-badge-active {
-  background: rgba(99, 102, 241, 0.15);
-  color: #a5b4fc;
-}
-
-[data-bs-theme="dark"] .detail-badge-overdue {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
-}
-
-[data-bs-theme="dark"] .detail-badge-category {
-  background: rgba(99, 102, 241, 0.15);
-  color: #a5b4fc;
+  color: var(--priority-high);
+  font-weight: 600;
 }
 
 .detail-error-btn {
