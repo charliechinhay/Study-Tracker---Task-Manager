@@ -75,8 +75,8 @@
 }
 
 .dashboard-search:focus {
-  border-color: var(--primary) !important;
-  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.12) !important;
+  border-color: var(--bs-secondary-color) !important;
+  box-shadow: none !important;
   background: transparent;
 }
 
@@ -111,7 +111,7 @@
 .dashboard-filter-tab.active {
   background: var(--primary) !important;
   border-color: var(--primary) !important;
-  color: #fff !important;
+  color: var(--primary-contrast) !important;
 }
 
 .dashboard-empty {
@@ -120,7 +120,8 @@
 }
 
 .dashboard-empty-icon {
-  font-size: 2rem;
+  display: block;
+  font-size: 1.75rem;
   margin-bottom: 0.75rem;
   opacity: 0.5;
 }
@@ -145,9 +146,9 @@
 
 .stats-toggle-btn:hover,
 .stats-toggle-btn.active {
-  background: rgba(var(--primary-rgb), 0.08);
-  border-color: var(--primary);
-  color: var(--primary);
+  background: var(--bs-tertiary-bg);
+  border-color: var(--bs-secondary-color);
+  color: var(--bs-emphasis-color);
 }
 
 /* Masonry: two independent columns, each card sits right below the previous one */

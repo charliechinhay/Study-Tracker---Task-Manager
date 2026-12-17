@@ -1,9 +1,3 @@
-.auth-logo {
-  font-size: 2rem;
-  line-height: 1;
-  margin-bottom: 0.75rem;
-}
-
 .auth-heading {
   font-size: 1.375rem;
   letter-spacing: -0.02em;
@@ -40,7 +34,7 @@
   font-size: 0.9375rem;
 }
 
-.auth-card .btn-success {
+.auth-card .btn-outline-secondary.mb-1 {
   border-radius: var(--radius-sm) !important;
 }
 

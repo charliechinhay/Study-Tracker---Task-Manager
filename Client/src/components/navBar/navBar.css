@@ -4,21 +4,12 @@
   z-index: 1020;
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  background-color: rgba(255, 255, 255, 0.92);
-}
-
-[data-bs-theme="dark"] .navbar-main {
-  background-color: rgba(33, 37, 41, 0.92);
+  background-color: rgba(var(--bs-body-bg-rgb), 0.92);
 }
 
 .navbar-brand-custom {
   font-size: 1rem;
   letter-spacing: -0.01em;
-}
-
-.navbar-brand-icon {
-  font-size: 1.25rem;
-  line-height: 1;
 }
 
 .navbar-theme-btn {
@@ -68,7 +59,6 @@
 }
 
 .navbar-signout-btn:hover {
-  background: rgba(220, 53, 69, 0.06);
-  border-color: #dc3545;
-  color: #dc3545;
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
 }

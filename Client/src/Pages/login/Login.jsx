@@ -58,15 +58,14 @@ function Login() {
       transition={{ duration: 0.3 }}
       className="auth-wrapper"
     >
-      <div className="auth-card bg-body rounded-4 shadow-lg p-4 p-md-5">
+      <div className="auth-card p-4 p-md-5">
         <div className="text-center mb-4">
-          <div className="auth-logo">📚</div>
           <h2 className="auth-heading fw-bold mb-1">Welcome back</h2>
           <p className="text-muted small mb-0">Sign in to continue</p>
         </div>
 
         <button
-          className="btn btn-success w-100 mb-1 fw-medium"
+          className="btn btn-outline-secondary w-100 mb-1 fw-medium"
           onClick={handleDemoLogin}
           disabled={demoLoading}
         >
@@ -76,7 +75,7 @@ function Login() {
               Loading…
             </>
           ) : (
-            "🚀 Try demo account"
+            "Try demo account"
           )}
         </button>
         <p className="auth-hint text-center text-muted mb-3">
@@ -141,7 +140,7 @@ function Login() {
           Don&apos;t have an account?{" "}
           <Link
             to="/register"
-            className="fw-semibold text-primary text-decoration-none"
+            className="fw-semibold text-body text-decoration-underline"
           >
             Create one
           </Link>

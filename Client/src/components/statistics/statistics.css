@@ -2,7 +2,6 @@
   border-radius: var(--radius-md);
   border: 1px solid var(--bs-border-color);
   padding: 1rem 1.25rem;
-  box-shadow: var(--shadow-xs);
 }
 
 .stat-card-label {
@@ -21,8 +20,8 @@
 }
 
 .stat-card-icon {
-  font-size: 1.5rem;
-  opacity: 0.6;
+  font-size: 1.125rem;
+  color: var(--bs-secondary-color);
 }
 
 .stat-chart-label {

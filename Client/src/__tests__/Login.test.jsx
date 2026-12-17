@@ -75,7 +75,7 @@ describe("Login page", () => {
         <Login />
       </MemoryRouter>,
     );
-    expect(screen.getByText("🚀 Try demo account")).toBeInTheDocument();
+    expect(screen.getByText("Try demo account")).toBeInTheDocument();
   });
 
   it("renders link to register page", () => {

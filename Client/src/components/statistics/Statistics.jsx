@@ -18,15 +18,15 @@ const tooltipStyle = {
   background: "var(--bs-body-bg)",
 };
 
-function StatCard({ icon, label, value, color }) {
+function StatCard({ icon, label, value }) {
   return (
     <div className="stat-card">
       <div className="d-flex align-items-center justify-content-between">
         <div>
           <p className="stat-card-label text-muted">{label}</p>
-          <p className="stat-card-value" style={{ color }}>{value}</p>
+          <p className="stat-card-value">{value}</p>
         </div>
-        <span className="stat-card-icon">{icon}</span>
+        <i className={`stat-card-icon bi bi-${icon}`} />
       </div>
     </div>
   );
@@ -39,30 +39,30 @@ function Statistics({ tasks }) {
     tasks.length > 0 ? Math.round((completed / tasks.length) * 100) : 0;
 
   const completionData = [
-    { name: "Completed", value: completed, color: "#10b981" },
-    { name: "Active", value: active, color: "#6366f1" },
+    { name: "Completed", value: completed, color: "var(--priority-low)" },
+    { name: "Active", value: active, color: "var(--bs-secondary-color)" },
   ];
 
   const priorityData = [
-    { name: "High", count: tasks.filter((t) => t.priority === "high").length, color: "#ef4444" },
-    { name: "Med", count: tasks.filter((t) => t.priority === "medium").length, color: "#f59e0b" },
-    { name: "Low", count: tasks.filter((t) => t.priority === "low").length, color: "#10b981" },
+    { name: "High", count: tasks.filter((t) => t.priority === "high").length, color: "var(--priority-high)" },
+    { name: "Med", count: tasks.filter((t) => t.priority === "medium").length, color: "var(--priority-medium)" },
+    { name: "Low", count: tasks.filter((t) => t.priority === "low").length, color: "var(--priority-low)" },
   ];
 
   return (
     <div>
       <div className="row g-3 mb-3">
         <div className="col-6 col-sm-3">
-          <StatCard icon="📋" label="Total" value={tasks.length} />
+          <StatCard icon="list-ul" label="Total" value={tasks.length} />
         </div>
         <div className="col-6 col-sm-3">
-          <StatCard icon="✅" label="Done" value={completed} color="#10b981" />
+          <StatCard icon="check2" label="Done" value={completed} />
         </div>
         <div className="col-6 col-sm-3">
-          <StatCard icon="⏳" label="Active" value={active} color="#6366f1" />
+          <StatCard icon="circle" label="Active" value={active} />
         </div>
         <div className="col-6 col-sm-3">
-          <StatCard icon="📈" label="Rate" value={`${completionRate}%`} color="#f59e0b" />
+          <StatCard icon="graph-up" label="Rate" value={`${completionRate}%`} />
         </div>
       </div>
 
