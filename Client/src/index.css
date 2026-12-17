@@ -100,6 +100,10 @@ body {
   --priority-high: #e57b74;
   --priority-high-bg: #3a2220;
 
+  --priority-low-text: #6fb489;
+  --priority-medium-text: #e0b252;
+  --priority-high-text: #e57b74;
+
   --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
